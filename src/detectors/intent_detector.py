@@ -38,6 +38,7 @@ INTENT_PATTERNS = {
     ],
     
     "account_access": [
+        r"\bunable to access my account\b",
         r"\bunable to login\b",
         r"\bunable to log in\b",
         r"\bcannot login\b",
