@@ -44,3 +44,34 @@ def test_multiple_pii():
     assert "[EMAIL]" in result["redacted_text"]
     assert "[PHONE]" in result["redacted_text"]
     assert "[PAN]" in result["redacted_text"]
+
+import pytest
+
+from src.pipeline import process_transcript
+
+
+def test_empty_transcript_rejected():
+    with pytest.raises(ValueError, match="Transcript must not be empty"):
+        process_transcript("")
+
+
+def test_whitespace_only_transcript_rejected():
+    with pytest.raises(ValueError, match="Transcript must not be empty"):
+        process_transcript("   ")
+
+
+def test_non_string_transcript_rejected():
+    with pytest.raises(ValueError, match="Transcript must be a string"):
+        process_transcript(None)
+
+
+def test_excessive_whitespace_rejected():
+    with pytest.raises(ValueError, match="excessive whitespace"):
+        process_transcript("My payment   failed")
+
+
+def test_oversized_transcript_rejected():
+    oversized_text = "payment failed " * 10_000
+
+    with pytest.raises(ValueError, match="maximum allowed length"):
+        process_transcript(oversized_text)

@@ -245,7 +245,7 @@ The dashboard displays:
 From the project root:
 
 ```powershell
-streamlit run src\dashboard\app.py
+streamlit run app.py
 ```
 
 The application will be available at:
@@ -319,7 +319,7 @@ pip install -r requirements.txt
 From the project root:
 
 ```powershell
-streamlit run src\dashboard\app.py
+streamlit run app.py
 ```
 
 ### Automated Tests
@@ -337,7 +337,7 @@ The project uses Pytest for automated testing.
 Current test result:
 
 ```text
-4 passed in 0.07s
+9 passed in 0.08s
 ```
 
 All available automated tests are currently passing.
@@ -405,7 +405,7 @@ The core customer transcript processing pipeline, PII detection and redaction, i
 ### Test Status
 
 ```text
-4 passed in 0.07s
+9 passed in 0.08s
 ```
 
 The Streamlit dashboard has also been successfully tested with a sample customer transcript containing both a phone number and an email address.
