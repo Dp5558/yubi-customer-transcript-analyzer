@@ -290,66 +290,55 @@ yubi-challenge/
 
 ```
 
-
-
-\## 9. Reproducibility
-
-
+## 9. Reproducibility
 
 The project is intended to run in an isolated Python virtual environment.
 
-
-
 Automated tests can be executed with:
 
-
-
 ```bash
-
 pytest -q
-
 ```
-
-
 
 A Dockerfile is included for containerized deployment, but Docker execution was not performed during local verification.
 
+## 10. Performance Evaluation
 
+A local benchmark was performed by processing the same transcript 100,000 times across 3 independent runs.
 
-\## 10. AI Assistance
+Benchmark results:
 
+```text
+Run 1: 3.0004 seconds | 33,329.33 transcripts/second
+Run 2: 5.0114 seconds | 19,954.42 transcripts/second
+Run 3: 4.0407 seconds | 24,748.16 transcripts/second
 
+Average processing time: 4.0175 seconds
+Standard deviation: 1.0057 seconds
+Average throughput: 24,891.13 transcripts/second
+```
+
+The benchmark was performed locally and measures repeated transcript-processing iterations, not production traffic or real customer calls. The variation between runs is reported transparently.
+
+## 11. AI Assistance
 
 AI engineering assistance was used during development for code review, test-case generation, documentation improvement, and architectural discussion.
 
-
-
 All generated suggestions were reviewed, adapted, and tested against the project before inclusion.
-
-
 
 A separate AI Assistance Audit Log will document the major AI-assisted development activities.
 
-
-
-\## 11. Final Verification
-
-
+## 12. Final Verification
 
 Final verification status:
 
-
-
-\- Automated tests: 9/9 passed.
-
-\- Dockerfile: included, but Docker execution was not performed locally.
-
-\- Dependencies are pinned.
-
-\- Benchmark results were measured during local verification.
-
-\- Documentation matches the final implementation.
-
-\- Repository status will be checked before submission.
-
-\- Final Git commit SHA will be recorded after the final commit.
+- Automated tests: 9/9 passed.
+- Dockerfile: included, but Docker execution was not performed locally.
+- Dependencies are pinned.
+- Benchmark: 100,000 transcript-processing iterations across 3 runs.
+- Average throughput: 24,891.13 transcripts/second.
+- Average processing time: 4.0175 seconds.
+- Standard deviation: 1.0057 seconds.
+- Documentation matches the final implementation.
+- Repository status will be checked before submission.
+- Final Git commit SHA will be recorded after the final commit.
