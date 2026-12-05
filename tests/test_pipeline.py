@@ -75,3 +75,10 @@ def test_oversized_transcript_rejected():
 
     with pytest.raises(ValueError, match="maximum allowed length"):
         process_transcript(oversized_text)
+
+def test_payment_failure_with_words_between():
+    result = process_transcript(
+        "My payment yesterday but it failed."
+    )
+
+    assert result["intent"] == "payment_failure"

@@ -14,6 +14,7 @@ INTENT_PATTERNS = {
         r"\bpayment failure\b",
         r"\bfailed payment\b",
         r"\btransaction failed\b",
+        r"\bpayment\b.*\bfailed\b",
     ],
 
     "duplicate_charge": [
